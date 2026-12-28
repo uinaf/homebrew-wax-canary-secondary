@@ -9,8 +9,8 @@ on:
 
 permissions: {}
 concurrency:
-  group: canary-formula
-  cancel-in-progress: false
+  group: canary-formula-${{ github.ref }}
+  queue: max
 
 jobs:
   delivery:
