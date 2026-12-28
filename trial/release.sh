@@ -34,4 +34,7 @@ brew test "$formula"
 actual=$("$installed" --target)
 printf 'Installed target: %s\n' "$actual"
 test "$actual" = "$target"
+if [[ "$version" != 0.5.0 ]]; then
+  test "$("$installed" --archive)" = "$archive"
+fi
 shasum -a 256 "$work/$archive" "$installed"
